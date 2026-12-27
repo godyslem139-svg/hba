@@ -46,14 +46,15 @@ export default async function ArticleDetailPage({
         />
       )}
 
-      {post.htmlContent ? (
+      {post.html ? (
         <div
-          className="prose prose-slate max-w-none"
-          dangerouslySetInnerHTML={{ __html: post.htmlContent }}
+          dir="rtl"
+          className="space-y-4 text-base leading-8 text-slate-800 [&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-slate-900 [&_ul]:list-disc [&_ul]:pr-6 [&_li]:my-1"
+          dangerouslySetInnerHTML={{ __html: post.html }}
         />
-      ) : (
-        <p className="text-slate-600">{post.excerpt}</p>
-      )}
+      ) : post.excerpt ? (
+        <p className="text-lg leading-8 text-slate-700">{post.excerpt}</p>
+      ) : null}
 
       {faqSchema && (
         <script

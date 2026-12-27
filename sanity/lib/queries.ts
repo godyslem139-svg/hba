@@ -22,7 +22,7 @@ export const POST_BY_SLUG_QUERY = /* groq */ `
     publishedAt,
     "mainImageUrl": mainImage.asset->url,
     "mainImageAlt": mainImage.alt,
-    htmlContent,
+    "html": coalesce(htmlContent, contentHtml, html, content),
     body,
     faqs,
     seo
