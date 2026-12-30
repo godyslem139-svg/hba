@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import AboutSection from "@/components/AboutSection";
 import FeaturedSlider from "@/components/FeaturedSlider";
@@ -6,28 +6,30 @@ import ServicesSection from "@/components/ServicesSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 
 export const metadata: Metadata = {
-  title: 'د. هالة نجيب محمد سليم | استشاري أمراض الباطنة والقلب والأوعية الدموية',
-  description: 'احجز الآن مع الدكتورة هالة نجيب محمد سليم، استشاري أمراض الباطنة والقلب والأوعية الدموية. رعاية طبية متكاملة لمتابعة الأمراض المزمنة، الجهاز الهضمي، وحالات القلب بأعلى معايير الأمان.',
+  title: "عيادة باطنة وقلب في الرياض | د. هالة نجيب",
+  description:
+    "عيادة باطنة وقلب في الرياض بإشراف د. هالة نجيب: متابعة السكر والضغط، الجهاز الهضمي، أمراض الدم وتقييم القلب. احجزي موعدك عبر واتساب.",
   keywords: [
-    'دكتورة هالة نجيب محمد سليم',
-    'دكتورة هالة سليم',
-    'استشاري باطنة',
-    'طبيبة قلب وأوعية دموية',
-    'متابعة السكر والضغط',
-    'أمراض الجهاز الهضمي والكبد',
-    'عيادة باطنة',
-    'أمراض الدم والمناعة'
+    "عيادة باطنة وقلب في الرياض",
+    "دكتورة باطنة وقلب في الرياض",
+    "دكتور باطنة وقلب الرياض",
+    "عيادة أمراض باطنة بالرياض",
+    "عيادة باطنة وقلب",
+    "أمراض الجهاز الهضمي والكبد",
+    "عيادة داخلية شاملة في الرياض",
+    "أمراض الدم والمناعة",
   ],
   alternates: {
-    canonical: 'https://www.halaselim.com',
+    canonical: "https://www.halaselim.com",
   },
   openGraph: {
-    title: 'د. هالة نجيب محمد سليم | استشاري أمراض الباطنة والقلب',
-    description: 'رعاية طبية متكاملة لمتابعة الأمراض المزمنة، الجهاز الهضمي، وحالات القلب بأعلى معايير الأمان.',
-    url: 'https://www.halaselim.com',
-    siteName: 'عيادة د. هالة سليم',
-    locale: 'ar_EG',
-    type: 'website',
+    title: "عيادة باطنة وقلب في الرياض | د. هالة نجيب",
+    description:
+      "عيادة باطنة وقلب في الرياض بإشراف د. هالة نجيب: متابعة السكر والضغط، الجهاز الهضمي، أمراض الدم وتقييم القلب. احجزي موعدك عبر واتساب.",
+    url: "https://www.halaselim.com",
+    siteName: "عيادة د. هالة سليم",
+    locale: "ar_EG",
+    type: "website",
   },
 };
 
