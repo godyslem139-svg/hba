@@ -44,7 +44,7 @@ export default function AboutSection() {
           </span>
 
           <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 leading-tight">
-            عيادة باطنة وقلب في الرياض <br />
+            عيادة باطنة وقلب في الباحة <br />
             <span className="text-[#0082a9] text-2xl md:text-3xl font-medium">
               رعاية متكاملة تحت سقف واحد
             </span>
