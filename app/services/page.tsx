@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -54,13 +55,56 @@ const servicesData = [
   },
 ];
 
+const servicesFaqItems = [
+  {
+    question: "س1: كيف أعرف أي خدمة تناسب حالتي؟",
+    answer:
+      "إذا كانت لديك أعراض غير واضحة أو أكثر من مرض مزمن، ابدئي بخدمة تقييم الحالات الباطنية لتحديد المسار المناسب. الحالات المعروفة مثل السكري والضغط تناسبها المتابعة، وأعراض المعدة أو الكبد لها خدماتها، بينما تبدأ أعراض القلب والصدر من تقييم القلب.",
+  },
+  {
+    question: "س2: هل الخدمات مناسبة للرجال والنساء؟",
+    answer:
+      "نعم، العيادة تستقبل جميع المرضى. صيغة المخاطبة المؤنثة مستخدمة لأن الطبيبة سيدة، لكن الخدمات الطبية نفسها مخصصة للجميع: الباطنة، القلب، الجهاز الهضمي، الدم والمناعة، ومتابعة الأمراض المزمنة للرجال والنساء على حد سواء.",
+  },
+  {
+    question: "س3: هل جميع الخدمات متاحة عن بعد؟",
+    answer:
+      "بعض الخدمات تناسب الاستشارة عن بعد مثل مراجعة نتائج التحاليل ومتابعة ضبط الأدوية للحالات المستقرة، لكن الفحص السريري وتقييم القلب والصدر يحتاجان زيارة حضورية. اسألي عبر واتساب قبل الحجز لنحدد الأنسب لك.",
+  },
+  {
+    question: "س4: هل أحتاج تحاليل قبل الزيارة؟",
+    answer:
+      "إذا كانت لديك تحاليل أو تقارير طبية أو صور أشعة سابقة، أحضرها معك أو أرسلها على واتساب قبل الموعد لتوفير الوقت. وإذا لم تكن لديك فحوصات حديثة، يمكن للطبيبة طلب ما يلزم بعد الفحص السريري وتقييم الأعراض.",
+  },
+];
+
 export default function ServicesFullWidthSection() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: servicesFaqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+
   return (
     <section
       id="services-full"
       className="py-24 px-6 bg-slate-50 text-right text-slate-900 relative overflow-hidden"
       dir="rtl"
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+
       {/* خلفية جمالية متناسقة */}
       <div className="absolute top-1/4 right-0 w-96 h-96 bg-[#5bc0de]/10 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-[#0082a9]/10 rounded-full blur-[100px] pointer-events-none" />
@@ -149,6 +193,65 @@ export default function ServicesFullWidthSection() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* سكشن الأسئلة الشائعة بنفس هوية الصفحة */}
+        <div
+          aria-labelledby="services-faq-heading"
+          className="mt-20 bg-white rounded-3xl border border-slate-200/80 shadow-lg p-8 md:p-12"
+        >
+          <div className="max-w-4xl mx-auto space-y-8">
+            <div className="text-center space-y-3">
+              <span className="text-xs font-bold text-[#0082a9] tracking-wider uppercase bg-[#5bc0de]/15 px-4 py-1.5 rounded-full border border-[#0082a9]/20 inline-block">
+                الأسئلة الشائعة حول الخدمات
+              </span>
+              <h2
+                id="services-faq-heading"
+                className="text-2xl md:text-4xl font-extrabold text-slate-900"
+              >
+                أسئلة شائعة عن خدمات الباطنة والقلب
+              </h2>
+            </div>
+
+            <div className="space-y-4">
+              {servicesFaqItems.map((item, idx) => {
+                const isOpen = openIndex === idx;
+                return (
+                  <div
+                    key={item.question}
+                    className="rounded-2xl border border-slate-200/90 bg-slate-50/70 overflow-hidden transition-colors hover:border-[#0082a9]/40"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenIndex(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-bold text-slate-900 text-base md:text-lg"
+                    >
+                      <span>{item.question}</span>
+                      <span className="text-[#0082a9] text-2xl leading-none shrink-0">
+                        {isOpen ? "−" : "+"}
+                      </span>
+                    </button>
+                    {isOpen && (
+                      <div className="px-6 pb-5 text-slate-600 text-sm md:text-base leading-relaxed border-t border-slate-200/70 pt-4 bg-white">
+                        {item.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="pt-2 text-center">
+              <Link
+                href="/faq"
+                className="inline-flex items-center gap-2 text-[#0082a9] hover:text-[#006b8f] font-bold text-sm md:text-base transition-colors"
+              >
+                <span>استعراض جميع الأسئلة الشائعة</span>
+                <span aria-hidden="true">←</span>
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </section>
