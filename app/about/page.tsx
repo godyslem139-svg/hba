@@ -163,7 +163,7 @@ export default function AboutPage() {
               title="احجزي استشارتك الخاصة الآن عبر واتساب"
               className="inline-flex items-center justify-center px-10 py-4 rounded-xl bg-white text-[#0082a9] font-bold text-base shadow-2xl hover:bg-slate-100 transition-all duration-300"
             >
-              احجزي استشارتك الخاصة الآن ←
+              احجزي استشارتك مع د. هالة نجيب←
             </a>
           </div>
         </div>
