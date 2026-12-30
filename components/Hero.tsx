@@ -29,7 +29,7 @@ export default function Hero() {
         </span>
 
         <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6 leading-tight">
-          عيادة باطنة وقلب في الرياض <br />
+          عيادة باطنة وقلب في الباحة <br />
           <span className="text-[#5bc0de] drop-shadow-md">
             بإشراف د. هالة نجيب محمد سليم
           </span>
