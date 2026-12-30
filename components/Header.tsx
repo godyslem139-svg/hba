@@ -91,6 +91,14 @@ export default function Header() {
           >
             المقالات
           </Link>
+
+          <Link
+            href="/faq"
+            title="الأسئلة الشائعة حول العيادة والخدمات"
+            className="hover:text-[#5bc0de] transition-colors"
+          >
+            الأسئلة الشائعة
+          </Link>
         </nav>
 
         <div className="flex items-center gap-3">
@@ -217,6 +225,24 @@ export default function Header() {
               className="hover:text-[#5bc0de] transition-colors py-1.5 border-b border-white/10"
             >
               اتصل بنا
+            </Link>
+
+            <Link
+              href="/articles"
+              onClick={() => setMobileMenuOpen(false)}
+              title="المقالات الطبية والنصائح العلاجية"
+              className="hover:text-[#5bc0de] transition-colors py-1.5 border-b border-white/10"
+            >
+              المقالات
+            </Link>
+
+            <Link
+              href="/faq"
+              onClick={() => setMobileMenuOpen(false)}
+              title="الأسئلة الشائعة"
+              className="hover:text-[#5bc0de] transition-colors py-1.5 border-b border-white/10"
+            >
+              الأسئلة الشائعة
             </Link>
           </nav>
 
