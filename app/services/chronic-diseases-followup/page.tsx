@@ -1,26 +1,30 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { useState } from 'react';
+import Link from "next/link";
+import { useState } from "react";
 
 // الأسئلة الشائعة الخاصة بمتابعة الأمراض المزمنة (السكر، الضغط، الكوليسترول)
 const faqs = [
   {
-    question: "كم مرة يجب متابعة مستويات السكر في الدم وضغط الدم؟",
-    answer: "تختلف وتيرة المتابعة حسب استقرار الحالة، وعادةً ما يُفضل قياس الضغط يومياً أو أسبوعياً، بينما يتم فحص السكر التراكمي (HbA1c) وفحوصات الدم الدورية كل 3 إلى 6 أشهر لضمان السيطرة التامة."
+    question: "س1: كم مرة أحتاج متابعة السكر والضغط؟",
+    answer:
+      "يختلف ذلك حسب استقرار القراءات ونوع العلاج وتوصيات الطبيبة؛ بعض المرضى يحتاجون زيارة كل شهر أو شهرين عند تعديل الدواء، وآخرون كل ثلاثة إلى ستة أشهر عند الاستقرار. الالتزام بمواعيد المتابعة أهم من رقم ثابت يناسب الجميع.",
   },
   {
-    question: "لماذا تُعتبر متابعة الكوليسترول والدهون الثلاثية ضرورية لمرضى السكر والضغط؟",
-    answer: "ارتفاع الكوليسترول بالتزامن مع السكر أو الضغط يضاعف من مخاطر انسداد الشرايين وأمراض القلب. المتابعة المنتظمة تحمي الأوعية الدموية وتمنع المضاعفات المستقبلية."
+    question: "س2: هل يكفي تحليل السكر التراكمي وحده؟",
+    answer:
+      "السكر التراكمي يعطي صورة عن متوسط السكر في الأسابيع الماضية، لكنه لا يغني عن قياس الضغط والدهون ووظائف الكلى وفحص القدمين والعينين بشكل دوري. المتابعة الجيدة تجمع بين التحاليل والفحص السريري والأعراض التي تلاحظينها.",
   },
   {
-    question: "هل يمكن السيطرة على الأمراض المزمنة نهائياً بدون أدوية مستمرة؟",
-    answer: "الأمراض المزمنة مثل السكر والضغط تتطلب إدارة مستمرة وعناية طبية دقيقة. التزامك بخطة العلاج ونمط الحياة الصحي يضمن استقرار مستوياتك وحمايتك من أي تقلبات."
+    question: "س3: هل يمكن إيقاف دواء الضغط أو السكر عند استقرار القراءات؟",
+    answer:
+      "لا توقف دواءً مزمنًا من تلقاء نفسك حتى لو تحسنت القراءات، فالاستقرار غالبًا نتيجة الالتزام بالعلاج. أي تعديل في الجرعة أو الإيقاف يجب أن يكون بقرار من الطبيبة وبعد مراجعة التحاليل الحديثة والقراءات المنزلية.",
   },
   {
-    question: "كيف تؤثر متابعة الأمراض المزمنة على حماية صحة القلب والصدر؟",
-    answer: "السيطرة المحكمة على ضغط الدم ومستويات السكر والكوليسترول تقلل بشكل مباشر الجهد الإضافي المبذول على عضلة القلب والشرايين، مما يحافظ على صحتك العامة ونشاطك."
-  }
+    question: "س4: ما دور التغذية ونمط الحياة في المتابعة؟",
+    answer:
+      "النظام الغذائي والنشاط البدني جزء أساسي من الخطة وليسا إضافة اختيارية؛ فتقليل الملح والدهون المشبعة والمشي المنتظم يساعدان على خفض الضغط والكوليسترول وتحسين استجابة السكر. تضع الطبيبة أهدافًا واقعية تناسب حالتك وأدويتك.",
+  },
 ];
 
 export default function ChronicDiseasesPage() {
@@ -30,9 +34,29 @@ export default function ChronicDiseasesPage() {
     setOpenFaq(openFaq === index ? null : index);
   };
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+
   return (
-    <div className="min-h-screen bg-slate-50 text-right text-slate-900 font-sans" dir="rtl">
-      
+    <div
+      className="min-h-screen bg-slate-50 text-right text-slate-900 font-sans"
+      dir="rtl"
+    >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+
       <section className="relative h-[85vh] min-h-[600px] w-full flex items-center justify-center overflow-hidden bg-slate-950">
         <video
           autoPlay
@@ -49,25 +73,27 @@ export default function ChronicDiseasesPage() {
 
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center space-y-6">
           <span className="inline-block text-[#5bc0de] font-bold text-xs md:text-sm tracking-widest uppercase bg-[#5bc0de]/20 px-4 py-2 rounded-full border border-[#5bc0de]/30 backdrop-blur-md shadow-lg">
-            رعاية صحية متكاملة ومتابعة دقيقة - VIP
+            عيادة متابعة الأمراض المزمنة - VIP
           </span>
           <h1 className="text-4xl md:text-6xl font-extrabold text-white tracking-tight leading-tight">
-            متابعة الأمراض المزمنة (السكر، الضغط، الكوليسترول) بأعلى معايير الدقة
+            متابعة السكر والضغط والكوليسترول في الباحة مع د. هالة نجيب
           </h1>
           <p className="text-slate-200 text-lg md:text-xl font-light max-w-2xl mx-auto leading-relaxed">
-            احمِ صحتك وصحة قلبك مع متابعة دورية دقيقة ومنتظمة لمستويات السكر وضغط الدم والدهون بإشراف الدكتورة هالة نجيب محمد سليم.
+            رعاية دقيقة ضمن متابعة الأمراض المزمنة لمستويات السكر، ضغط الدم،
+            والدهون بإشراف الدكتورة هالة نجيب محمد سليم كـ دكتور سكر وضغط في
+            الباحة.
           </p>
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               href="https://wa.me/966537028009"
               target="_blank"
               rel="noopener noreferrer"
-              title="احجز استشارتك الخاصة لمتابعة الأمراض المزمنة عبر واتساب"
+              title="احجز استشارتك لمتابعة السكر والضغط والكوليسترول عبر واتساب"
               className="w-full sm:w-auto px-8 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-xl transition-all duration-300 flex items-center justify-center gap-2"
             >
               <span>احجز استشارتك الخاصة الآن</span>
               <svg className="w-5 h-5 fill-current" viewBox="0 0 448 512">
-                <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18.1-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18.1-17.5 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+                <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18.1-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18.1-17.5 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
               </svg>
             </a>
           </div>
@@ -77,27 +103,34 @@ export default function ChronicDiseasesPage() {
       {/* 2. قسم نظرة عامة وأهمية متابعة الأمراض المزمنة */}
       <section className="py-24 px-6 bg-white">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
           <div className="lg:col-span-6 relative h-[420px] rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-slate-900 via-[#005f7d] to-[#0082a9] p-8 flex flex-col justify-between border-4 border-slate-100 text-white">
             <div className="space-y-2">
               <span className="text-[#5bc0de] text-xs font-bold tracking-widest uppercase bg-white/10 px-3 py-1 rounded-full backdrop-blur-md">
                 بروتوكولات طبية آمنة ومدروسة
               </span>
-              <h3 className="text-2xl md:text-3xl font-extrabold leading-tight">
-                إدارة احترافية للسكر، الضغط، والكوليسترول
-              </h3>
+              <h2 className="text-2xl md:text-3xl font-extrabold leading-tight">
+                متابعة السكر والضغط والكوليسترول بدقة
+              </h2>
             </div>
-            
+
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
                 <span className="text-2xl mb-1 block">🩺</span>
-                <h4 className="font-bold text-sm text-white">استقرار المؤشرات</h4>
-                <p className="text-[11px] text-slate-200">السيطرة على المعدلات ضمن النطاق الصحي.</p>
+                <h3 className="font-bold text-sm text-white">
+                  استقرار المؤشرات
+                </h3>
+                <p className="text-[11px] text-slate-200">
+                  السيطرة على المعدلات ضمن النطاق الصحي.
+                </p>
               </div>
               <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
                 <span className="text-2xl mb-1 block">🛡️</span>
-                <h4 className="font-bold text-sm text-white">الوقاية المبكرة</h4>
-                <p className="text-[11px] text-slate-200">حماية الشرايين والأعضاء الحيوية من المضاعفات.</p>
+                <h3 className="font-bold text-sm text-white">
+                  الوقاية المبكرة
+                </h3>
+                <p className="text-[11px] text-slate-200">
+                  حماية الشرايين والأعضاء الحيوية من المضاعفات.
+                </p>
               </div>
             </div>
 
@@ -109,23 +142,34 @@ export default function ChronicDiseasesPage() {
               لماذا المتابعة المنتظمة؟
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 leading-snug">
-              الخطوة الأساسية لحياة صحية مستقرة وخالية من المضاعفات
+              الخطوة الأساسية في أمراض الباطنة المزمنة
             </h2>
             <p className="text-slate-600 text-base md:text-lg leading-loose font-light">
-              الأمراض المزمنة مثل السكر، ارتفاع ضغط الدم، واضطرابات الكوليسترول تتطلب متابعة مستمرة ودقيقة لتجنب أي تأثيرات سلبية على القلب والأوعية الدموية. في عيادتنا، نقدم رعاية متكاملة تضمن تعديل الجرعات، قراءة الفحوصات بوعي، والوصول لأفضل استقرار صحي ممكن.
+              تعتمد <strong>متابعة مرضى السكري والضغط</strong> واضطرابات الدهون
+              على تقييم مستمر لتجنب أي تأثيرات سلبية على القلب والأوعية الدموية.
+              في عيادتنا نقدم رعاية متكاملة لتعديل الجرعات، قراءة الفحوصات بوعي،
+              والوصول لأفضل استقرار صحي ضمن{" "}
+              <strong>متابعة السكر والضغط والكوليسترول</strong>.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/60 shadow-sm">
-                <h3 className="font-bold text-slate-900 mb-1">تنظيم الجرعات الدوائية</h3>
-                <p className="text-xs text-slate-600 font-light">مراجعة مستمرة للأدوية بما يتناسب مع حالتك الصحية الحالية.</p>
+                <h3 className="font-bold text-slate-900 mb-1">
+                  تنظيم الجرعات الدوائية
+                </h3>
+                <p className="text-xs text-slate-600 font-light">
+                  مراجعة مستمرة للأدوية بما يتناسب مع حالتك الصحية الحالية.
+                </p>
               </div>
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/60 shadow-sm">
-                <h3 className="font-bold text-slate-900 mb-1">تقييم وظائف الأعضاء</h3>
-                <p className="text-xs text-slate-600 font-light">فحوصات دورية شاملة للاطمئنان على الكلى، القلب، والشرايين.</p>
+                <h3 className="font-bold text-slate-900 mb-1">
+                  تقييم وظائف الأعضاء
+                </h3>
+                <p className="text-xs text-slate-600 font-light">
+                  فحوصات دورية شاملة للاطمئنان على الكلى، القلب، والشرايين.
+                </p>
               </div>
             </div>
           </div>
-
         </div>
       </section>
 
@@ -140,7 +184,8 @@ export default function ChronicDiseasesPage() {
               ما تشمله خطة متابعة الأمراض المزمنة لدينا؟
             </h2>
             <p className="text-slate-600 text-sm md:text-base font-light">
-              نغطي كافة الجوانب الصحية لضمان السيطرة التامة على المؤشرات الحيوية.
+              نغطي كافة الجوانب الصحية لضمان السيطرة التامة على المؤشرات
+              الحيوية.
             </p>
           </div>
 
@@ -149,9 +194,12 @@ export default function ChronicDiseasesPage() {
               <div className="w-12 h-12 rounded-2xl bg-[#0082a9] text-white flex items-center justify-center font-bold text-xl shadow-md">
                 🩸
               </div>
-              <h3 className="text-xl font-bold text-slate-900">متابعة السكر التراكمي (HbA1c)</h3>
+              <h3 className="text-xl font-bold text-slate-900">
+                متابعة السكر التراكمي (HbA1c)
+              </h3>
               <p className="text-slate-600 text-sm leading-relaxed font-light">
-                ضبط مستويات السكر في الدم بدقة ومنع التذبذبات الحادة التي تؤثر على الأعصاب والأوعية الدموية.
+                ضبط مستويات السكر في الدم بدقة ومنع التذبذبات الحادة التي تؤثر
+                على الأعصاب والأوعية الدموية.
               </p>
             </div>
 
@@ -159,9 +207,12 @@ export default function ChronicDiseasesPage() {
               <div className="w-12 h-12 rounded-2xl bg-[#0082a9] text-white flex items-center justify-center font-bold text-xl shadow-md">
                 🫀
               </div>
-              <h3 className="text-xl font-bold text-slate-900">التحكم الدقيق في ضغط الدم</h3>
+              <h3 className="text-xl font-bold text-slate-900">
+                التحكم الدقيق في ضغط الدم
+              </h3>
               <p className="text-slate-600 text-sm leading-relaxed font-light">
-                مراقبة ضغط الدم بانتظام واختيار العلاجات الأنسب لخفض الجهد عن عضلة القلب والشرايين الحيوية.
+                مراقبة ضغط الدم بانتظام واختيار العلاجات الأنسب لخفض الجهد عن
+                عضلة القلب والشرايين الحيوية.
               </p>
             </div>
 
@@ -169,9 +220,12 @@ export default function ChronicDiseasesPage() {
               <div className="w-12 h-12 rounded-2xl bg-[#0082a9] text-white flex items-center justify-center font-bold text-xl shadow-md">
                 📊
               </div>
-              <h3 className="text-xl font-bold text-slate-900">فحص الدهون والكوليسترول</h3>
+              <h3 className="text-xl font-bold text-slate-900">
+                فحص الدهون والكوليسترول
+              </h3>
               <p className="text-slate-600 text-sm leading-relaxed font-light">
-                إدارة مستويات الكوليسترول الضار والدهون الثلاثية لحماية الشرايين من التصلب والانسداد.
+                إدارة مستويات الكوليسترول الضار والدهون الثلاثية لحماية الشرايين
+                من التصلب والانسداد.
               </p>
             </div>
           </div>
@@ -198,9 +252,12 @@ export default function ChronicDiseasesPage() {
               <div className="w-12 h-12 rounded-2xl bg-[#0082a9] text-white flex items-center justify-center font-bold text-lg shadow-md">
                 01
               </div>
-              <h3 className="text-xl font-bold text-slate-900">التقييم الشامل والتشخيص</h3>
+              <h3 className="text-xl font-bold text-slate-900">
+                التقييم الشامل والتشخيص
+              </h3>
               <p className="text-slate-600 text-sm leading-relaxed font-light">
-                مراجعة التاريخ المرضي، تحليل الفحوصات السابقة، وتقييم الحالة الراهنة بدقة متناهية.
+                مراجعة التاريخ المرضي، تحليل الفحوصات السابقة، وتقييم الحالة
+                الراهنة بدقة متناهية.
               </p>
             </div>
 
@@ -208,9 +265,12 @@ export default function ChronicDiseasesPage() {
               <div className="w-12 h-12 rounded-2xl bg-[#0082a9] text-white flex items-center justify-center font-bold text-lg shadow-md">
                 02
               </div>
-              <h3 className="text-xl font-bold text-slate-900">تصميم خطة العلاج والتغذية</h3>
+              <h3 className="text-xl font-bold text-slate-900">
+                تصميم خطة العلاج والتغذية
+              </h3>
               <p className="text-slate-600 text-sm leading-relaxed font-light">
-                ضبط الأدوية المناسبة وتوجيهك لنمط حياة ونظام غذائي يدعم استقرار المؤشرات الحيوية.
+                ضبط الأدوية المناسبة وتوجيهك لنمط حياة ونظام غذائي يدعم استقرار
+                المؤشرات الحيوية.
               </p>
             </div>
 
@@ -218,9 +278,12 @@ export default function ChronicDiseasesPage() {
               <div className="w-12 h-12 rounded-2xl bg-[#0082a9] text-white flex items-center justify-center font-bold text-lg shadow-md">
                 03
               </div>
-              <h3 className="text-xl font-bold text-slate-900">المتابعة الدورية المستمرة</h3>
+              <h3 className="text-xl font-bold text-slate-900">
+                المتابعة الدورية المستمرة
+              </h3>
               <p className="text-slate-600 text-sm leading-relaxed font-light">
-                جلسات متابعة منتظمة لمراجعة القراءات وتعديل البرامج العلاجية حسب الاستجابة.
+                جلسات متابعة منتظمة لمراجعة القراءات وتعديل البرامج العلاجية حسب
+                الاستجابة.
               </p>
             </div>
           </div>
@@ -235,10 +298,11 @@ export default function ChronicDiseasesPage() {
               الخبرة والمهارة المطلقة
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
-              لماذا تختار عيادة د. هالة نجيب لمتابعة أمراضك المزمنة؟
+              لماذا تختار عيادة متابعة الأمراض المزمنة؟
             </h2>
             <p className="text-slate-600 text-sm md:text-base font-light">
-              الخبرة الواسعة في أمراض الباطنة والقلب تضمن لك تشخيصاً منضبطاً ورعاية صحية آمنة.
+              الخبرة الواسعة في أمراض الباطنة المزمنة والقلب تضمن لك تشخيصاً
+              منضبطاً ورعاية صحية آمنة.
             </p>
           </div>
 
@@ -247,9 +311,12 @@ export default function ChronicDiseasesPage() {
               <div className="w-14 h-14 rounded-2xl bg-[#0082a9]/10 text-[#0082a9] flex items-center justify-center font-bold text-2xl">
                 ⭐
               </div>
-              <h3 className="text-xl font-bold text-slate-900">خبرة متقدمة في الباطنة والقلب</h3>
+              <h3 className="text-xl font-bold text-slate-900">
+                خبرة متقدمة في الباطنة والقلب
+              </h3>
               <p className="text-slate-600 text-sm leading-relaxed font-light">
-                فهم عميق لتأثير الأمراض المزمنة على مختلف أعضاء الجسم لضمان حمايتها بفعالية.
+                فهم عميق لتأثير الأمراض المزمنة على مختلف أعضاء الجسم لضمان
+                حمايتها بفعالية.
               </p>
             </div>
 
@@ -257,9 +324,12 @@ export default function ChronicDiseasesPage() {
               <div className="w-14 h-14 rounded-2xl bg-[#0082a9]/10 text-[#0082a9] flex items-center justify-center font-bold text-2xl">
                 🤝
               </div>
-              <h3 className="text-xl font-bold text-slate-900">رعاية إنسانية واهتمام بالغ</h3>
+              <h3 className="text-xl font-bold text-slate-900">
+                رعاية إنسانية واهتمام بالغ
+              </h3>
               <p className="text-slate-600 text-sm leading-relaxed font-light">
-                استماع دقيق لكل شكاوى المريض وتوفير بيئة مريحة وداعمة للاطمئنان التام.
+                استماع دقيق لكل شكاوى المريض وتوفير بيئة مريحة وداعمة للاطمئنان
+                التام.
               </p>
             </div>
 
@@ -267,9 +337,12 @@ export default function ChronicDiseasesPage() {
               <div className="w-14 h-14 rounded-2xl bg-[#0082a9]/10 text-[#0082a9] flex items-center justify-center font-bold text-2xl">
                 📈
               </div>
-              <h3 className="text-xl font-bold text-slate-900">خطط متابعة علمية ومنضبطة</h3>
+              <h3 className="text-xl font-bold text-slate-900">
+                خطط متابعة علمية ومنضبطة
+              </h3>
               <p className="text-slate-600 text-sm leading-relaxed font-light">
-                وضع جداول دقيقة للفحوصات وقراءات الضغط والسكر لضمان عدم حدوث أي مفاجآت صحية.
+                وضع جداول دقيقة للفحوصات وقراءات الضغط والسكر لضمان عدم حدوث أي
+                مفاجآت صحية.
               </p>
             </div>
           </div>
@@ -287,29 +360,39 @@ export default function ChronicDiseasesPage() {
               اطمئنان دائم وحماية مستمرة لصحتك وأمانك
             </h2>
             <p className="text-slate-600 text-base leading-loose font-light">
-              نعمل جاهدين على تمكينك من التعايش الصحي الآمن مع الأمراض المزمنة من خلال التوعية السليمة، المتابعة الدورية، والتدخل الطبي المبكر عند أي تغير طفيف في المؤشرات الحيوية.
+              نعمل جاهدين على تمكينك من التعايش الصحي الآمن مع أمراض الباطنة
+              المزمنة عبر التوعية السليمة، المتابعة الدورية، والتدخل الطبي
+              المبكر عند أي تغير طفيف في المؤشرات الحيوية.
             </p>
           </div>
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
             <div className="p-6 bg-slate-50 border border-slate-200 rounded-3xl space-y-2">
               <span className="text-2xl">🛡️</span>
               <h4 className="font-bold text-slate-900">وقاية الشرايين</h4>
-              <p className="text-xs text-slate-600 font-light">حماية الأوعية الدموية من المضاعفات.</p>
+              <p className="text-xs text-slate-600 font-light">
+                حماية الأوعية الدموية من المضاعفات.
+              </p>
             </div>
             <div className="p-6 bg-slate-50 border border-slate-200 rounded-3xl space-y-2">
               <span className="text-2xl">📋</span>
               <h4 className="font-bold text-slate-900">سجل صحي دقيق</h4>
-              <p className="text-xs text-slate-600 font-light">متابعة تفصيلية لتطور القراءات.</p>
+              <p className="text-xs text-slate-600 font-light">
+                متابعة تفصيلية لتطور القراءات.
+              </p>
             </div>
             <div className="p-6 bg-slate-50 border border-slate-200 rounded-3xl space-y-2">
               <span className="text-2xl">⚖️</span>
               <h4 className="font-bold text-slate-900">استقرار المؤشرات</h4>
-              <p className="text-xs text-slate-600 font-light">بقاء السكر والضغط ضمن المدى الآمن.</p>
+              <p className="text-xs text-slate-600 font-light">
+                بقاء السكر والضغط ضمن المدى الآمن.
+              </p>
             </div>
             <div className="p-6 bg-slate-50 border border-slate-200 rounded-3xl space-y-2">
               <span className="text-2xl">⭐</span>
               <h4 className="font-bold text-slate-900">جودة الحياة</h4>
-              <p className="text-xs text-slate-600 font-light">الاستمتاع بحياة نشطة ومستقرة.</p>
+              <p className="text-xs text-slate-600 font-light">
+                الاستمتاع بحياة نشطة ومستقرة.
+              </p>
             </div>
           </div>
         </div>
@@ -326,40 +409,68 @@ export default function ChronicDiseasesPage() {
               إرشادات هامة للسيطرة على الأمراض المزمنة يومياً
             </h2>
             <p className="text-slate-600 text-sm md:text-base font-light">
-              الالتزام بهذه الإرشادات يرفع من كفاءة العلاج ويحافظ على استقرار صحتك.
+              الالتزام بهذه الإرشادات يرفع من كفاءة العلاج ويحافظ على استقرار
+              صحتك.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex items-start space-x-4 space-x-reverse">
-              <span className="w-8 h-8 rounded-full bg-[#0082a9]/10 text-[#0082a9] flex items-center justify-center font-bold shrink-0">✓</span>
+              <span className="w-8 h-8 rounded-full bg-[#0082a9]/10 text-[#0082a9] flex items-center justify-center font-bold shrink-0">
+                ✓
+              </span>
               <div>
-                <h4 className="font-bold text-slate-900 mb-1">الالتزام بمواعيد الأدوية</h4>
-                <p className="text-xs text-slate-600 font-light">تناول أدوية الضغط والسكر والكوليسترول في مواعيدها بدقة دون تفويت.</p>
+                <h4 className="font-bold text-slate-900 mb-1">
+                  الالتزام بمواعيد الأدوية
+                </h4>
+                <p className="text-xs text-slate-600 font-light">
+                  تناول أدوية الضغط والسكر والكوليسترول في مواعيدها بدقة دون
+                  تفويت.
+                </p>
               </div>
             </div>
 
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex items-start space-x-4 space-x-reverse">
-              <span className="w-8 h-8 rounded-full bg-[#0082a9]/10 text-[#0082a9] flex items-center justify-center font-bold shrink-0">✓</span>
+              <span className="w-8 h-8 rounded-full bg-[#0082a9]/10 text-[#0082a9] flex items-center justify-center font-bold shrink-0">
+                ✓
+              </span>
               <div>
-                <h4 className="font-bold text-slate-900 mb-1">القياس المنزلي المنتظم</h4>
-                <p className="text-xs text-slate-600 font-light">تسجيل قراءات الضغط والسكر بانتظام في سجل خاص لعرضه أثناء المتابعة.</p>
+                <h4 className="font-bold text-slate-900 mb-1">
+                  القياس المنزلي المنتظم
+                </h4>
+                <p className="text-xs text-slate-600 font-light">
+                  تسجيل قراءات الضغط والسكر بانتظام في سجل خاص لعرضه أثناء
+                  المتابعة.
+                </p>
               </div>
             </div>
 
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex items-start space-x-4 space-x-reverse">
-              <span className="w-8 h-8 rounded-full bg-[#0082a9]/10 text-[#0082a9] flex items-center justify-center font-bold shrink-0">✓</span>
+              <span className="w-8 h-8 rounded-full bg-[#0082a9]/10 text-[#0082a9] flex items-center justify-center font-bold shrink-0">
+                ✓
+              </span>
               <div>
-                <h4 className="font-bold text-slate-900 mb-1">التغذية الصحية المتوازنة</h4>
-                <p className="text-xs text-slate-600 font-light">تقليل الإطارات السكرية والدهون المشبعة والتركيز على الخضروات والألياف.</p>
+                <h4 className="font-bold text-slate-900 mb-1">
+                  التغذية الصحية المتوازنة
+                </h4>
+                <p className="text-xs text-slate-600 font-light">
+                  تقليل السكريات والدهون المشبعة والتركيز على الخضروات والألياف.
+                </p>
               </div>
             </div>
 
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex items-start space-x-4 space-x-reverse">
-              <span className="w-8 h-8 rounded-full bg-[#0082a9]/10 text-[#0082a9] flex items-center justify-center font-bold shrink-0">✓</span>
+              <span className="w-8 h-8 rounded-full bg-[#0082a9]/10 text-[#0082a9] flex items-center justify-center font-bold shrink-0">
+                ✓
+              </span>
               <div>
-                <h4 className="font-bold text-slate-900 mb-1">ممارسة النشاط البدني</h4>
-                <p className="text-xs text-slate-600 font-light">المواظبة على المشي الخفيف يومياً لتحسين حساسية الأنسولين وتنشيط الدورة الدموية.</p>
+                <h4 className="font-bold text-slate-900 mb-1">
+                  ممارسة النشاط البدني
+                </h4>
+                <p className="text-xs text-slate-600 font-light">
+                  المواظبة على المشي الخفيف يومياً لتحسين حساسية الأنسولين وتنشيط
+                  الدورة الدموية.
+                </p>
               </div>
             </div>
           </div>
@@ -368,16 +479,17 @@ export default function ChronicDiseasesPage() {
 
       {/* 8. الأسئلة الشائعة (FAQ) */}
       <section className="py-24 px-6 bg-white">
-        <div className="max-w-4xl mx-auto space-y-12">
-          <div className="text-center space-y-4">
-            <span className="text-[#0082a9] font-bold text-xs tracking-widest uppercase bg-[#5bc0de]/15 px-4 py-1.5 rounded-full border border-[#0082a9]/20 inline-block">
+        <div className="max-w-4xl mx-auto bg-white rounded-3xl border border-slate-200/80 shadow-lg p-8 md:p-12 space-y-8">
+          <div className="text-center space-y-3">
+            <span className="text-xs font-bold text-[#0082a9] tracking-wider uppercase bg-[#5bc0de]/15 px-4 py-1.5 rounded-full border border-[#0082a9]/20 inline-block">
               إجابات واضحة لراحة بالك
             </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
-              الأسئلة الشائعة حول متابعة الأمراض المزمنة
+            <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900">
+              الأسئلة الشائعة حول متابعة السكر والضغط والكوليسترول
             </h2>
             <p className="text-slate-600 text-sm md:text-base font-light max-w-xl mx-auto">
-              كل ما تحتاجه معرفته حول ضبط السكر، الضغط، والكوليسترول لضمان صحة مستقرة.
+              كل ما تحتاجه معرفته حول متابعة مرضى السكري والضغط وضبط الكوليسترول
+              لضمان صحة مستقرة.
             </p>
           </div>
 
@@ -385,29 +497,43 @@ export default function ChronicDiseasesPage() {
             {faqs.map((faq, index) => {
               const isOpen = openFaq === index;
               return (
-                <div 
-                  key={index}
-                  className={`border rounded-2xl transition-all duration-300 overflow-hidden ${
-                    isOpen ? 'border-[#0082a9] bg-slate-50/50 shadow-md' : 'border-slate-200 bg-white hover:border-slate-300'
+                <div
+                  key={faq.question}
+                  className={`rounded-2xl border overflow-hidden transition-colors ${
+                    isOpen
+                      ? "border-[#0082a9]/40 bg-slate-50/70"
+                      : "border-slate-200/90 bg-slate-50/70 hover:border-[#0082a9]/40"
                   }`}
                 >
                   <button
+                    type="button"
                     onClick={() => toggleFaq(index)}
-                    className="w-full flex items-center justify-between p-6 text-right font-bold text-slate-900 text-base md:text-lg focus:outline-none"
+                    aria-expanded={isOpen}
+                    className="w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-bold text-slate-900 text-base md:text-lg focus:outline-none"
                   >
                     <span>{faq.question}</span>
-                    <span className={`w-8 h-8 rounded-full flex items-center justify-center text-sm transition-transform duration-300 bg-[#0082a9]/10 text-[#0082a9] ${isOpen ? 'rotate-180 bg-[#0082a9] text-white' : ''}`}>
-                      ↓
+                    <span className="text-[#0082a9] text-2xl leading-none shrink-0">
+                      {isOpen ? "−" : "+"}
                     </span>
                   </button>
                   {isOpen && (
-                    <div className="px-6 pb-6 text-slate-600 text-sm md:text-base leading-relaxed font-light border-t border-slate-100 pt-4">
+                    <div className="px-6 pb-5 text-slate-600 text-sm md:text-base leading-relaxed border-t border-slate-200/70 pt-4 bg-white">
                       {faq.answer}
                     </div>
                   )}
                 </div>
               );
             })}
+          </div>
+
+          <div className="pt-2 text-center">
+            <Link
+              href="/faq"
+              className="inline-flex items-center gap-2 text-[#0082a9] hover:text-[#006b8f] font-bold text-sm md:text-base transition-colors"
+            >
+              <span>استعراض جميع الأسئلة الشائعة</span>
+              <span aria-hidden="true">←</span>
+            </Link>
           </div>
         </div>
       </section>
@@ -430,9 +556,17 @@ export default function ChronicDiseasesPage() {
                 <span>❌</span> إهمال المتابعة الدورية
               </h3>
               <ul className="space-y-3 text-sm text-slate-600 font-light">
-                <li>عدم الانتباه لارتفاعات السكر أو الضغط التدريجية وتراكم المضاعفات.</li>
-                <li>تناول الأدوية عشوائياً دون مراجعة الفحوصات والتحاليل الدورية.</li>
-                <li>مواجهة مفاجآت صحية خطيرة بسبب غياب التشخيص المبكر للدهون والشرايين.</li>
+                <li>
+                  عدم الانتباه لارتفاعات السكر أو الضغط التدريجية وتراكم
+                  المضاعفات.
+                </li>
+                <li>
+                  تناول الأدوية عشوائياً دون مراجعة الفحوصات والتحاليل الدورية.
+                </li>
+                <li>
+                  مواجهة مفاجآت صحية خطيرة بسبب غياب التشخيص المبكر للدهون
+                  والشرايين.
+                </li>
               </ul>
             </div>
 
@@ -444,9 +578,17 @@ export default function ChronicDiseasesPage() {
                 <span>✔</span> متابعة عيادة د. هالة نجيب
               </h3>
               <ul className="space-y-3 text-sm text-slate-700 font-light">
-                <li>إشراف طبي دقيق ومستمر يضمن استقرار السكر، الضغط، والكوليسترول.</li>
-                <li>بروتوكولات علاجية مخصصة ومحدثة وفقاً لأحدث المعايير الطبية العالمية.</li>
-                <li>وقاية مبكرة وحماية كاملة لصحة القلب والشرايين والأعضاء الحيوية.</li>
+                <li>
+                  إشراف طبي دقيق ومستمر يضمن استقرار السكر، الضغط، والكوليسترول.
+                </li>
+                <li>
+                  بروتوكولات علاجية مخصصة ومحدثة وفقاً لأحدث المعايير الطبية
+                  العالمية.
+                </li>
+                <li>
+                  وقاية مبكرة وحماية كاملة لصحة القلب والشرايين والأعضاء
+                  الحيوية.
+                </li>
               </ul>
             </div>
           </div>
@@ -460,7 +602,8 @@ export default function ChronicDiseasesPage() {
             جاهز للاطمئنان على صحتك والسيطرة الكاملة على أمراضك المزمنة؟
           </h2>
           <p className="text-slate-100 text-base md:text-lg font-light max-w-xl mx-auto">
-            احجز استشارتك الخاصة الآن مع الدكتورة هالة نجيب محمد سليم واضمن رعاية طبية متكاملة ومستقرة.
+            احجز استشارتك مع دكتور سكر وضغط في الباحة الآن واضمن رعاية طبية
+            متكاملة ومستقرة.
           </p>
           <div className="pt-4">
             <a
@@ -475,7 +618,6 @@ export default function ChronicDiseasesPage() {
           </div>
         </div>
       </section>
-
     </div>
   );
 }
