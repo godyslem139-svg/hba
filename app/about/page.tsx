@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -46,12 +47,50 @@ const aboutData = [
   },
 ];
 
+const aboutFaqItems = [
+  {
+    question: "س1: ما تخصص د. هالة نجيب محمد سليم؟",
+    answer:
+      "تخصصها أمراض الباطنة والقلب والأوعية الدموية، وتعمل استشارية ونايب أول في هذا المجال. تقدم تقييمًا شاملًا للأعراض الباطنية، ومتابعة السكري والضغط والكوليسترول، وتقييم القلب والصدر، وأمراض الجهاز الهضمي والكبد، وأمراض الدم والمناعة.",
+  },
+  {
+    question: "س2: كم سنة خبرة لدى الدكتورة؟",
+    answer:
+      "تشير صفحة السيرة الذاتية إلى أكثر من 26 عامًا من الخبرة المهنية والأكاديمية، منها نحو 14 عامًا في المملكة العربية السعودية، بين العمل في أقسام الباطنة والعناية المركزة والمستشفيات، والتدريس والاستشارات الطبية.",
+  },
+  {
+    question: "س3: هل يمكن حجز استشارة حضورية أو عن بعد؟",
+    answer:
+      "نعم، الحجز متاح عبر نموذج الموقع أو واتساب، ويمكن ترتيب استشارة عن بعد لمراجعة الفحوصات والنتائج أو متابعة الحالات المستقرة. أما الأعراض الجديدة أو الحالات الطارئة فتحتاج تقييمًا حضوريًا أو مراجعة قسم الطوارئ.",
+  },
+];
+
 export default function AboutPage() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: aboutFaqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+
   return (
     <div
       className="min-h-screen bg-gradient-to-b from-white via-slate-50 to-white text-right text-slate-900 font-sans"
       dir="rtl"
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+
       {/* 1. الهيرو سكشن (Hero Section) مع تشغيل فيديو about.mp4 */}
       <section className="relative h-[85vh] min-h-[600px] w-full flex items-center justify-center overflow-hidden bg-slate-950">
         <video
@@ -143,6 +182,65 @@ export default function AboutPage() {
             </div>
           </div>
         ))}
+
+        {/* سكشن الأسئلة الشائعة بنفس هوية الصفحة */}
+        <section
+          aria-labelledby="about-faq-heading"
+          className="bg-white rounded-[2.5rem] border border-slate-200/80 shadow-2xl p-8 md:p-14"
+        >
+          <div className="max-w-3xl mx-auto space-y-8">
+            <div className="text-center space-y-3">
+              <span className="text-xs font-bold text-[#0082a9] tracking-wider uppercase bg-[#5bc0de]/15 px-4 py-1.5 rounded-full border border-[#0082a9]/20 inline-block">
+                الأسئلة الشائعة حول المسيرة والحجز
+              </span>
+              <h2
+                id="about-faq-heading"
+                className="text-2xl md:text-4xl font-extrabold text-slate-900"
+              >
+                إجابات سريعة عن د. هالة نجيب محمد سليم
+              </h2>
+            </div>
+
+            <div className="space-y-4">
+              {aboutFaqItems.map((item, idx) => {
+                const isOpen = openIndex === idx;
+                return (
+                  <div
+                    key={item.question}
+                    className="rounded-2xl border border-slate-200/90 bg-slate-50/70 overflow-hidden transition-colors hover:border-[#0082a9]/40"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenIndex(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full px-6 py-5 text-right flex items-center justify-between gap-4 font-bold text-slate-900 text-base md:text-lg"
+                    >
+                      <span>{item.question}</span>
+                      <span className="text-[#0082a9] text-2xl leading-none shrink-0">
+                        {isOpen ? "−" : "+"}
+                      </span>
+                    </button>
+                    {isOpen && (
+                      <div className="px-6 pb-5 text-slate-600 text-sm md:text-base leading-relaxed border-t border-slate-200/70 pt-4 bg-white">
+                        {item.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="pt-2 text-center">
+              <Link
+                href="/faq"
+                className="inline-flex items-center gap-2 text-[#0082a9] hover:text-[#006b8f] font-bold text-sm md:text-base transition-colors"
+              >
+                <span>استعراض جميع الأسئلة الشائعة</span>
+                <span aria-hidden="true">←</span>
+              </Link>
+            </div>
+          </div>
+        </section>
       </div>
 
       {/* سكشن الختام والدعوة للحجز */}
