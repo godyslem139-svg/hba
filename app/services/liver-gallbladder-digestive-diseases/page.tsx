@@ -4,11 +4,11 @@ import Link from "next/link";
 
 // إعدادات الـ SEO والميتا ديسكربشن الخاصة بالصفحة
 export const metadata: Metadata = {
-  title: "دكتور كبد ومرارة في الرياض | د. هالة نجيب",
+  title: "دكتور كبد ومرارة في الباحة | د. هالة نجيب",
   description:
-    "دكتور كبد ومرارة في الرياض لمتابعة الكبد الدهني والتهاب الكبد وحصى المرارة. تقييم دقيق وخطة علاج مع د. هالة نجيب. احجز عبر واتساب.",
+    "دكتور كبد ومرارة في الباحة لمتابعة الكبد الدهني والتهاب الكبد وحصى المرارة. تقييم دقيق وخطة علاج مع د. هالة نجيب. احجز عبر واتساب.",
   keywords: [
-    "دكتور كبد ومرارة في الرياض",
+    "دكتور كبد ومرارة في الباحة",
     "طبيب كبد",
     "دكتور الكبد والمرارة",
     "استشاري كبد ومرارة",
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     canonical: "/services/liver-gallbladder-digestive-diseases",
   },
   openGraph: {
-    title: "دكتور كبد ومرارة في الرياض | د. هالة نجيب",
+    title: "دكتور كبد ومرارة في الباحة | د. هالة نجيب",
     description:
-      "دكتور كبد ومرارة في الرياض لمتابعة الكبد الدهني والتهاب الكبد وحصى المرارة. تقييم دقيق وخطة علاج مع د. هالة نجيب. احجز عبر واتساب.",
+      "دكتور كبد ومرارة في الباحة لمتابعة الكبد الدهني والتهاب الكبد وحصى المرارة. تقييم دقيق وخطة علاج مع د. هالة نجيب. احجز عبر واتساب.",
     url: "/services/liver-gallbladder-digestive-diseases",
     siteName: "عيادة الدكتورة هالة نجيب محمد سليم",
     images: [
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
         url: "/liver-gallbladder-digestive-diseases.webp",
         width: 1200,
         height: 630,
-        alt: "دكتور كبد ومرارة في الرياض مع د. هالة نجيب",
+        alt: "دكتور كبد ومرارة في الباحة مع د. هالة نجيب",
       },
     ],
     locale: "ar_SA",
@@ -88,7 +88,7 @@ export default function LiverGallbladderPage() {
       <section className="relative h-[85vh] min-h-[600px] w-full flex items-center justify-center overflow-hidden bg-slate-950">
         <Image
           src="/liver-gallbladder-digestive-diseases.webp"
-          alt="دكتور كبد ومرارة في الرياض لمتابعة صحة الكبد والمرارة مع د. هالة نجيب"
+          alt="دكتور كبد ومرارة في الباحة لمتابعة صحة الكبد والمرارة مع د. هالة نجيب"
           fill
           priority
           className="absolute inset-0 w-full h-full object-cover opacity-50 filter brightness-90"
@@ -99,7 +99,7 @@ export default function LiverGallbladderPage() {
             رعاية الكبد والجهاز الهضمي المتقدمة - VIP
           </span>
           <h1 className="text-4xl md:text-6xl font-extrabold text-white tracking-tight leading-tight">
-            دكتور كبد ومرارة في الرياض لمتابعة صحة الكبد والمرارة
+            دكتور كبد ومرارة في الباحة لمتابعة صحة الكبد والمرارة
           </h1>
           <p className="text-slate-200 text-lg md:text-xl font-light max-w-2xl mx-auto leading-relaxed">
             تشخيص دقيق وعلاج متقدم لاضطرابات الكبد، التهابات وحصوات المرارة،
@@ -111,7 +111,7 @@ export default function LiverGallbladderPage() {
               href="https://wa.me/966537028009"
               target="_blank"
               rel="noopener noreferrer"
-              title="احجز استشارتك مع دكتور كبد ومرارة في الرياض عبر واتساب"
+              title="احجز استشارتك مع دكتور كبد ومرارة في الباحة عبر واتساب"
               className="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-xl transition-all duration-300 gap-2"
             >
               <span>احجز استشارتك الخاصة الآن</span>
@@ -262,7 +262,7 @@ export default function LiverGallbladderPage() {
               التميز والخبرة
             </span>
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900">
-              لماذا تختار دكتور كبد ومرارة في الرياض لمتابعة حالتك؟
+              لماذا تختار دكتور كبد ومرارة في الباحة لمتابعة حالتك؟
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -374,7 +374,7 @@ export default function LiverGallbladderPage() {
             اطمئني على صحة كبدك وجهازك الهضمي اليوم بكل ثقة وأمان
           </h2>
           <p className="text-slate-100 text-base md:text-lg font-light max-w-xl mx-auto">
-            احجز موعد استشارتك مع <strong>دكتور كبد ومرارة في الرياض</strong>{" "}
+            احجز موعد استشارتك مع <strong>دكتور كبد ومرارة في الباحة</strong>{" "}
             الدكتورة هالة نجيب محمد سليم لضمان الرعاية الصحية المتكاملة.
           </p>
           <div className="pt-4">
